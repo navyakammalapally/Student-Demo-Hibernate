@@ -1,0 +1,39 @@
+package com.example.studentdemo1;
+
+
+
+import org.hibernate.SessionFactory;
+
+import org.hibernate.cfg.Configuration;
+
+
+
+public class Utility {
+
+
+
+    private static SessionFactory factory;
+
+
+
+    static {
+
+        factory = new Configuration()
+
+                .configure("hibernate.cfg.xml")
+
+                .addAnnotatedClass(Student.class)
+
+                .buildSessionFactory();
+
+    }
+
+
+
+    public static SessionFactory getFactory() {
+
+        return factory;
+
+    }
+
+}
